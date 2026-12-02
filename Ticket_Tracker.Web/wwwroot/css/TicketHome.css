@@ -1,0 +1,355 @@
+﻿
+/* =================================
+   GLOBAL STYLES
+================================= */
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f5f7fb;
+    color: #1e293b;
+    margin: 0;
+    min-height: 100vh;
+}
+
+/* =================================
+   NAVBAR
+================================= */
+
+.app-navbar {
+    background: #1e293b;
+    padding: 14px 0;
+}
+
+    .app-navbar .navbar-brand {
+        font-size: 21px;
+        letter-spacing: 0.3px;
+    }
+
+    .app-navbar .nav-link {
+        color: #cbd5e1;
+        font-weight: 500;
+        margin-left: 15px;
+    }
+
+        .app-navbar .nav-link:hover {
+            color: #ffffff;
+        }
+
+/* =================================
+   MAIN PAGE
+================================= */
+
+.ticket-page {
+    min-height: calc(100vh - 130px);
+    background: #f5f7fb;
+}
+
+.page-title {
+    font-size: 27px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+/* =================================
+   BUTTONS
+================================= */
+
+.btn-create {
+    background: #4f46e5;
+    color: white;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+    .btn-create:hover {
+        background: #4338ca;
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(79, 70, 229, 0.2);
+    }
+
+/* =================================
+   DASHBOARD SUMMARY CARDS
+================================= */
+
+.summary-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid #edf0f5;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.03);
+    transition: transform 0.2s ease;
+}
+
+    .summary-card:hover {
+        transform: translateY(-3px);
+    }
+
+    .summary-card p {
+        color: #64748b;
+        font-size: 14px;
+        margin-bottom: 8px;
+    }
+
+    .summary-card h3 {
+        color: #1e293b;
+        font-weight: 700;
+        margin: 0;
+        font-size: 27px;
+    }
+
+.summary-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 23px;
+}
+
+.icon-blue {
+    background: #e0e7ff;
+    color: #4f46e5;
+}
+
+.icon-orange {
+    background: #ffedd5;
+    color: #ea580c;
+}
+
+.icon-red {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+/* =================================
+   TICKET CARD
+================================= */
+
+.ticket-card {
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #edf0f5;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.03);
+    overflow: hidden;
+}
+
+.ticket-card-header {
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #edf0f5;
+}
+
+    .ticket-card-header h5 {
+        font-weight: 700;
+        color: #1e293b;
+    }
+
+.ticket-count {
+    background: #eef2ff;
+    color: #4f46e5;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* =================================
+   TABLE
+================================= */
+
+.ticket-table {
+    min-width: 850px;
+}
+
+    .ticket-table thead th {
+        background: #f8fafc;
+        color: #64748b;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        padding: 16px 18px;
+        white-space: nowrap;
+        border-bottom: 1px solid #edf0f5;
+    }
+
+    .ticket-table tbody td {
+        padding: 17px 18px;
+        border-bottom: 1px solid #f1f5f9;
+    }
+
+    .ticket-table tbody tr:hover {
+        background: #fafbff;
+    }
+
+.ticket-id {
+    color: #4f46e5;
+    font-weight: 700;
+}
+
+.ticket-title {
+    color: #1e293b;
+    font-weight: 600;
+}
+
+.email-text,
+.date-text {
+    color: #475569;
+    font-size: 13px;
+}
+
+/* =================================
+   STATUS BADGES
+================================= */
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.priority-high {
+    background-color: #fee2e2;
+    color: #dc2626;
+}
+
+.priority-medium {
+    background-color: #fef3c7;
+    color: #d97706;
+}
+
+.priority-normal {
+    background-color: #dcfce7;
+    color: #16a34a;
+}
+
+.status-open {
+    color: #2563eb;
+    background: #dbeafe;
+}
+
+.status-progress {
+    color: #c2410c;
+    background: #ffedd5;
+}
+
+.status-closed {
+    color: #15803d;
+    background: #dcfce7;
+}
+
+.status-default {
+    color: #64748b;
+    background: #f1f5f9;
+}
+
+/* =================================
+   ACTION BUTTONS
+================================= */
+
+.action-btn {
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 7px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.edit-btn {
+    background: #e0e7ff;
+    color: #4f46e5;
+}
+
+    .edit-btn:hover {
+        background: #4f46e5;
+        color: #ffffff;
+    }
+
+.delete-btn {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+    .delete-btn:hover {
+        background: #dc2626;
+        color: #ffffff;
+    }
+
+/* =================================
+   EMPTY STATE
+================================= */
+
+.empty-icon {
+    font-size: 45px;
+    color: #94a3b8;
+}
+
+/* =================================
+   FOOTER
+================================= */
+
+.app-footer {
+    background: #ffffff;
+    padding: 18px;
+    color: #64748b;
+    border-top: 1px solid #edf0f5;
+    font-size: 13px;
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 768px) {
+
+    .page-title {
+        font-size: 23px;
+    }
+
+    .ticket-card-header {
+        padding: 16px;
+    }
+
+    .summary-card {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 576px) {
+
+    .ticket-page {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .page-title {
+        font-size: 21px;
+    }
+
+    .btn-create {
+        width: 100%;
+    }
+
+    .ticket-card-header {
+        align-items: flex-start;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+}

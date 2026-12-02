@@ -1,0 +1,252 @@
+﻿@model IEnumerable<Ticket_Tracker.Web.Models.Tickets>
+
+@{
+    ViewData["Title"] = "Support Tickets";
+
+    var tickets = Model?.ToList()
+                   ?? new List<Ticket_Tracker.Web.Models.Tickets>();
+}
+<link rel="stylesheet"
+      href="~/css/TicketHome.css"
+      asp-append-version="true" />
+<div class="ticket-page container-fluid py-4">
+
+    <!-- Header -->
+    <div class="d-flex flex-wrap justify-content-between
+        align-items-center mb-4 gap-3">
+
+        <div>
+            <h2 class="page-title mb-1">Support Tickets</h2>
+            <p class="text-muted mb-0">
+                Manage and track all your support requests
+            </p>
+        </div>
+
+        <a asp-action="Create" class="btn btn-create">
+            <i class="bi bi-plus-lg me-2"></i>
+            Create Ticket
+        </a>
+
+    </div>
+
+    <!-- Error Message -->
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show">
+            <i class="bi bi-exclamation-circle-fill me-2"></i>
+            @ViewBag.Error
+
+            <button type="button" class="btn-close"
+                    data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <!-- Dashboard Cards -->
+    <div class="row g-3 mb-4">
+
+        <div class="col-12 col-sm-6 col-lg-4">
+            <div class="summary-card">
+                <div>
+                    <p>Total Tickets</p>
+                    <h3>@tickets.Count</h3>
+                </div>
+                <div class="summary-icon icon-blue">
+                    <i class="bi bi-ticket-perforated"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-4">
+            <div class="summary-card">
+                <div>
+                    <p>In Progress</p>
+                    <h3>
+                        @tickets.Count(t =>
+                            t.Status == Ticket_Tracker.Web.Models.TicketStatus.InProgress)
+                    </h3>
+                </div>
+                <div class="summary-icon icon-orange">
+                    <i class="bi bi-hourglass-split"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-4">
+            <div class="summary-card">
+                <div>
+                    <p>High Priority</p>
+                    <h3>@tickets.Count(t => t.Priority == Ticket_Tracker.Web.Models.TicketPriority.High)</h3>
+                </div>
+                <div class="summary-icon icon-red">
+                    <i class="bi bi-exclamation-triangle"></i>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Ticket Listing -->
+    <div class="ticket-card">
+
+        <div class="ticket-card-header">
+            <div>
+                <h5 class="mb-1">All Tickets</h5>
+                <small class="text-muted">
+                    Overview of submitted support tickets
+                </small>
+            </div>
+
+            <span class="ticket-count">
+                @tickets.Count Tickets
+            </span>
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table ticket-table align-middle mb-0">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Ticket Details</th>
+                        <th>Email</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Created At</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @if (tickets.Any())
+                    {
+                        @foreach (var ticket in tickets)
+                        {
+                            var status = ticket.Status.ToString();
+
+                            var statusClass = status.ToLowerInvariant() switch
+                            {
+                                "open" => "status-open",
+                                "inprogress" => "status-progress",
+                                "closed" => "status-closed",
+                                _ => "status-default"
+                            };
+
+                            var statusText = status == "InProgress"
+                                ? "In Progress"
+                                : status;
+
+                            <tr>
+
+                                <td>
+                                    <span class="ticket-id">
+                                        #@ticket.Id
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="ticket-title">
+                                        @ticket.Title
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="email-text">
+                                        @ticket.Email
+                                    </span>
+                                </td>
+
+                                <td>
+                                    @if (ticket.Priority == TicketPriority.High)
+                                    {
+                                        <span class="status-badge priority-high">
+                                            <i class="bi bi-arrow-up-circle-fill"></i>
+                                            High
+                                        </span>
+                                    }
+                                    else if (ticket.Priority == TicketPriority.Medium)
+                                    {
+                                        <span class="status-badge priority-medium">
+                                            <i class="bi bi-dash-circle"></i>
+                                            Medium
+                                        </span>
+                                    }
+                                    else if (ticket.Priority == TicketPriority.Low)
+                                    {
+                                        <span class="status-badge priority-normal">
+                                            <i class="bi bi-arrow-down-circle"></i>
+                                            Low
+                                        </span>
+                                    }
+                                </td>
+
+                                <td>
+                                    <span class="status-badge @statusClass">
+                                        @statusText
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="date-text">
+                                        @ticket.CreatedAt.ToString("dd MMM yyyy")
+                                    </span>
+                                    <small class="d-block text-muted">
+                                        @ticket.CreatedAt.ToString("hh:mm tt")
+                                    </small>
+                                </td>
+
+                                <td>
+                                    <div class="d-flex justify-content-center gap-2">
+
+                                        <a asp-action="Create"
+                                           asp-route-id="@ticket.Id"
+                                           class="action-btn edit-btn"
+                                           title="Edit Ticket">
+                                            <i class="bi bi-pencil-square"></i>
+                                        </a>
+
+                                        <a asp-action="Delete"
+                                           asp-route-id="@ticket.Id"
+                                           class="action-btn delete-btn"
+                                           title="Delete Ticket">
+                                            <i class="bi bi-trash3"></i>
+                                        </a>
+
+                                    </div>
+                                </td>
+
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="7" class="text-center py-5">
+
+                                <i class="bi bi-inbox empty-icon"></i>
+
+                                <h5 class="mt-3">No Tickets Found</h5>
+
+                                <p class="text-muted">
+                                    Create your first support ticket.
+                                </p>
+
+                                <a asp-action="Create"
+                                   class="btn btn-create btn-sm">
+                                    Create Ticket
+                                </a>
+
+                            </td>
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
